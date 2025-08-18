@@ -20,6 +20,10 @@
                 <groupId>com.github.eirslett</groupId>
                 <artifactId>frontend-maven-plugin</artifactId>
                 <version>1.15.0</version>
+                <configuration>
+                    <!-- React source folder -->
+                    <workingDirectory>${project.basedir}/src</workingDirectory>
+                </configuration>
                 <executions>
                     <execution>
                         <id>install-node-and-npm</id>
@@ -67,7 +71,7 @@
                             <outputDirectory>../app/src/main/resources/static/</outputDirectory>
                             <resources>
                                 <resource>
-                                    <directory>dist</directory>
+                                    <directory>src/dist</directory>
                                 </resource>
                             </resources>
                         </configuration>
