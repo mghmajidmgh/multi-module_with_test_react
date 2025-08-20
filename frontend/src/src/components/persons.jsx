@@ -11,7 +11,7 @@ export default function Persons() {
         axios.get("http://localhost:8080/persons", {
             headers: { Authorization: `Bearer ${token}` }
         }).then(res => setPersons(res.data))
-            .catch(() => window.location.href = "/login");
+            .catch(() => window.location.href = "/auth/login");
     }, []);
 
     return (

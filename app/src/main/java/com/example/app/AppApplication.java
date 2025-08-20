@@ -11,6 +11,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.AutoConfigureOrder;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 @SpringBootApplication
@@ -22,6 +23,8 @@ public class AppApplication  implements CommandLineRunner {
 
     @Autowired
     AppUserRepository appUserRepository;
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     @GetMapping("/hello/{name}")
     public String hello(@PathVariable("name") String name) {
@@ -34,6 +37,6 @@ public class AppApplication  implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        appUserRepository.save(new AppUser("admin", "admin"));
+        appUserRepository.save(new AppUser("admin", passwordEncoder.encode("admin")));
     }
 }
